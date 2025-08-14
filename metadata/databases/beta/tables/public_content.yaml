@@ -1,0 +1,27 @@
+table:
+  name: content
+  schema: public
+remote_relationships:
+  - definition:
+      to_source:
+        field_mapping:
+          user_id: user_id
+        relationship_type: array
+        source: default
+        table:
+          name: perms
+          schema: alpha
+    name: user_perms
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - id
+        - user_id
+        - title
+        - body
+        - created_at
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+    comment: ""

@@ -1,0 +1,21 @@
+{
+  "name": "auth-server",
+  "version": "1.0.0",
+  "main": "auth-webhook.js",
+  "scripts": {
+    "start": "node auth-webhook.js",
+    "dev": "node auth-webhook.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "hasura",
+    "auth",
+    "webhook"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Simple auth webhook for Hasura GraphQL Engine",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

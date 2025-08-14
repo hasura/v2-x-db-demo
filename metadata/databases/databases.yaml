@@ -1,0 +1,17 @@
+- name: default
+  kind: postgres
+  configuration:
+    connection_info:
+      database_url:
+        from_env: PG_DATABASE_URL
+      isolation_level: read-committed
+      use_prepared_statements: false
+  tables: "!include default/tables/tables.yaml"
+- name: beta
+  kind: postgres
+  configuration:
+    connection_info:
+      database_url: postgres://postgres:postgrespassword@postgres-beta:5432/beta
+      isolation_level: read-committed
+      use_prepared_statements: false
+  tables: "!include beta/tables/tables.yaml"

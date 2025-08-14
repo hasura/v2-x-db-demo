@@ -1,0 +1,25 @@
+table:
+  name: grants
+  schema: alpha
+array_relationships:
+  - name: user_perms
+    using:
+      manual_configuration:
+        column_mapping:
+          user_id: user_id
+        insertion_order: null
+        remote_table:
+          name: perms
+          schema: alpha
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - id
+        - user_id
+        - resource_type
+        - created_at
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+    comment: ""

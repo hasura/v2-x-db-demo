@@ -1,0 +1,15 @@
+table:
+  name: perms
+  schema: alpha
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - id
+        - user_id
+        - permission_type
+        - granted_at
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+    comment: ""
